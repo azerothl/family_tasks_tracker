@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17324d" />
+    <meta name="description" content="Suivi familial des tâches, points et récompenses." />
+    <title>Mission Maison</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2317324d'/%3E%3Cpath d='M23 49 50 25l27 24v29H23z' fill='%23f2b84b'/%3E%3Cpath d='M42 78V57h16v21' fill='%2317324d'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">✦</div>
+          <div>
+            <p class="eyebrow">MAISON</p>
+            <h1>Mission Maison</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="settingsButton" type="button" aria-label="Ouvrir les réglages">⚙</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="week-hero" aria-labelledby="weekTitle">
+          <div>
+            <p class="eyebrow accent">SUIVI HEBDOMADAIRE</p>
+            <h2 id="weekTitle">Cette semaine</h2>
+            <p class="week-range" id="weekRange"></p>
+          </div>
+          <div class="week-controls" aria-label="Changer de semaine">
+            <button class="soft-button" id="previousWeek" type="button">‹ <span>Précédente</span></button>
+            <button class="today-button" id="currentWeek" type="button">Aujourd’hui</button>
+            <button class="soft-button" id="nextWeek" type="button"><span>Suivante</span> ›</button>
+          </div>
+        </section>
+
+        <section class="summary-strip" id="summaryStrip" aria-label="Résumé de la semaine"></section>
+
+        <section class="children-grid" id="childrenGrid" aria-label="Suivi des enfants"></section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Les données sont conservées sur cet appareil.</span>
+        <button class="text-button" id="resetWeek" type="button">Réinitialiser la semaine</button>
+      </footer>
+    </div>
+
+    <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+      <form method="dialog" class="dialog-card" id="settingsForm">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow accent">PERSONNALISATION</p>
+            <h2 id="settingsTitle">Réglages</h2>
+          </div>
+          <button class="icon-button" value="cancel" type="submit" aria-label="Fermer">×</button>
+        </div>
+        <div class="settings-section">
+          <h3>Prénoms</h3>
+          <div class="name-fields" id="nameFields"></div>
+        </div>
+        <div class="settings-section">
+          <div class="section-heading">
+            <div><h3>Tâches</h3><p>Modifie les points ou le libellé directement.</p></div>
+            <button class="outline-button" id="addTask" type="button">+ Ajouter</button>
+          </div>
+          <div class="task-editor" id="taskEditor"></div>
+        </div>
+        <div class="settings-section">
+          <div class="section-heading">
+            <div><h3>Récompenses</h3><p>Les seuils se calculent sur le total de chaque enfant.</p></div>
+            <button class="outline-button" id="addReward" type="button">+ Ajouter</button>
+          </div>
+          <div class="reward-editor" id="rewardEditor"></div>
+        </div>
+        <div class="dialog-actions">
+          <button class="soft-button" value="cancel" type="submit">Annuler</button>
+          <button class="primary-button" id="saveSettings" value="default" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
